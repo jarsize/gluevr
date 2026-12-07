@@ -7,24 +7,21 @@ A hands-free brick-building guide for Spectacles. Pick Rocket, follow the transl
 - `tests/buildflow.test.ts`: one test per done criterion: `node --experimental-strip-types --test tests/buildflow.test.ts`
 - `devpost/`: design brief and Devpost description
 
-## Scene setup (about 30 to 45 min in Lens Studio)
+## Scene setup (5 minutes)
 
-Units are centimeters. The camera starts at the origin looking down -Z.
+1. In Lens Studio 5.25+, create a project from **SPECS → Base Template** (or Base Template With Examples; example content is hidden automatically).
+2. Import `Assets/Scripts/BuildFlow.ts` and `Assets/Scripts/GlueVRScene.ts`.
+3. Add a **Box** to the scene, then drag `GlueVRScene` onto it.
+4. Create an **Unlit** material and assign it to the component's **Material** field.
+5. Open Interactive Preview and click: Rocket → Placed ×6 → Restart; Car → Back; Bridge → Back.
 
-1. **New project** from the **Spectacles Base Template** (it includes SIK). Install **Spectacles UI Kit** from the Asset Library if you want its styled buttons.
-2. Copy `Assets/Scripts/*.ts` into the project's Assets.
-3. **Materials**: `SolidMat` (Unlit or PBR, opaque) and `GhostMat` (Unlit, Blend Mode **Normal**, Depth Write off).
-4. **Prefabs**: a `Brick` prefab (Box mesh, 1x1x1 cm, centered, RenderMeshVisual on the root) and a `Cone` prefab (cone mesh, about 1 cm, centered). If there is no cone primitive, use a 4-sided pyramid or a scaled-down cylinder. Do not use branded brick assets.
-5. **Scene objects** (empty `App` object holds the script):
-   - `Baseplate`: Box at (0, -30, -60), scale (32, 1, 32), dark green or gray.
-   - `ModelRoot`: empty object (not a child of the baseplate) at (0, -29.5, -60), the baseplate's top-center. Bricks spawn here.
-   - `Picker` at (0, 0, -60): three buttons ~25 cm wide side by side (x = -28, 0, 28), labeled Rocket / Car / Bridge.
-   - `ComingSoon` at (0, 0, -60): a Text and a `Back` button.
-   - `StepCard` at (25, -22, -60) (about 15 cm right of the baseplate edge): a light Text ~30x18 cm and a `Placed` button ~18 cm wide right under it.
-   - `Summary` at the same spot: a Text and a `Restart` button.
-   - Every button needs a **SIK Interactable + collider**. UI Kit buttons and SIK PinchButtons already have one. Use light text colors (black renders as clear).
-6. Add the `GlueVR` component to `App` and fill every input. Check the Logger: it prints `[GlueVR] Missing Interactable on ...` for any button that isn't set up.
-7. Open **Interactive Preview** and click through: Rocket → six Placed → Restart, then Car → Back and Bridge → Back.
+`GlueVRScene.ts` builds everything in code: picker tiles, cards, baseplate, ghost and solid bricks, and SIK Interactable + collider pinch targets. Layout fits the SPECS display field of view at about 55–60 cm.
+`GlueVR.ts` is an older inspector-wired version, kept for reference.
+
+## Tested
+- Logic: 5/5 done-criteria tests pass (`tests/`).
+- Interactive Preview (Lens Studio 5.25.1, Dec 7 2026): full loop verified by mouse pinch.
+- Not tested on real SPECS glasses: hand-tracking feel with bricks in hand, and ghost readability on the real display.
 
 ## Not in this version
 No real baseplate or piece recognition (Placed stands in for it), no voice, saved builds, inventory scanning, network calls, or tracking of people.
