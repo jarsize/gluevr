@@ -63,7 +63,11 @@
   .cmp{width:100%;border-collapse:collapse;font-size:15px}
   .cmp th,.cmp td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
   .cmp th{color:var(--dim);font-weight:600}
-  .cmp td:last-child{color:var(--glow)}
+  .cmp td:nth-child(4){color:var(--glow)}
+  .cmp td.win{color:var(--orange);font-weight:700}
+  .stars{color:#ffc94d;letter-spacing:1px;font-size:14px}
+  .stars .off{color:#3a4152}
+  .cmp tr.total td{border-top:2px solid var(--line)}
   .note{background:var(--panel);border-left:3px solid var(--orange);padding:16px 18px;border-radius:8px;color:var(--dim);font-size:15px;margin-top:24px}
   footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--dim);font-size:14px}
   @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:24px}.grid3,ol.steps{grid-template-columns:1fr}nav a{margin-left:12px}}
@@ -134,22 +138,24 @@
 <section><div class="wrap">
   <h2>Paper vs. phone vs. GlueVR™</h2>
   <table class="cmp">
-    <tr><th></th><th>Paper booklet</th><th>Phone</th><th>GlueVR™</th></tr>
-    <tr><td>Where you look</td><td>Away from the model</td><td>Away from the model</td><td>At the model</td></tr>
-    <tr><td>Hands</td><td>Flip pages</td><td>Unlock and scroll</td><td>Stay on the bricks</td></tr>
-    <tr><td>Where the piece goes</td><td>Find it in a drawing</td><td>Find it in a drawing</td><td>Shown in place, at real size</td></tr>
-    <tr><td>Keeping your place</td><td>Easy to lose the page</td><td>Scroll back to find it</td><td>Always on the current step</td></tr>
-    <tr><td>Seeing progress</td><td>Count the pages left</td><td>Check the scroll bar</td><td>Progress dots on the step card</td></tr>
-    <tr><td>Size and scale</td><td>Drawn smaller than real</td><td>Drawn smaller than real</td><td>True brick size on your model</td></tr>
-    <tr><td>Angle</td><td>One fixed view</td><td>One fixed view</td><td>Walk around it, any angle</td></tr>
-    <tr><td>Moving to the next step</td><td>Turn the page</td><td>Tap or swipe the screen</td><td>One big pinch on Placed</td></tr>
-    <tr><td>Mess and wear</td><td>Gets torn, creased, lost</td><td>Smudges, battery, notifications</td><td>Nothing to hold or charge mid-build</td></tr>
+    <tr><th></th><th>Paper booklet</th><th>Phone</th><th>GlueVR™</th><th>Winner</th></tr>
+    <tr><td>Where you look</td><td>Away from the model<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>Away from the model<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>At the model<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td class="win">GlueVR™</td></tr>
+    <tr><td>Hands</td><td>Flip pages<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>Unlock and scroll<br><span class="stars" aria-label="1 out of 5 stars">★<span class="off">★★★★</span></span></td><td>Stay on the bricks<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td class="win">GlueVR™</td></tr>
+    <tr><td>Where the piece goes</td><td>Find it in a drawing<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>Find it in a drawing (zoomable)<br><span class="stars" aria-label="3 out of 5 stars">★★★<span class="off">★★</span></span></td><td>Shown in place, at real size<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td class="win">GlueVR™</td></tr>
+    <tr><td>Keeping your place</td><td>Easy to lose the page<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>Scroll back to find it<br><span class="stars" aria-label="3 out of 5 stars">★★★<span class="off">★★</span></span></td><td>Always on the current step<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td class="win">GlueVR™</td></tr>
+    <tr><td>Seeing progress</td><td>Count the pages left<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>Check the scroll bar<br><span class="stars" aria-label="3 out of 5 stars">★★★<span class="off">★★</span></span></td><td>Progress dots on the step card<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td class="win">GlueVR™</td></tr>
+    <tr><td>Size and scale</td><td>Drawn smaller than real<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>Drawn smaller than real<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>True brick size on your model<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td class="win">GlueVR™</td></tr>
+    <tr><td>Angle</td><td>One fixed view<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>One fixed view<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>Walk around it, any angle<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td class="win">GlueVR™</td></tr>
+    <tr><td>Moving to the next step</td><td>Turn the page<br><span class="stars" aria-label="3 out of 5 stars">★★★<span class="off">★★</span></span></td><td>Tap or swipe the screen<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>One big pinch on Placed<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td class="win">GlueVR™</td></tr>
+    <tr><td>Cost and gear</td><td>Comes in the box, free<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td>A phone you already own<br><span class="stars" aria-label="4 out of 5 stars">★★★★<span class="off">★</span></span></td><td>Needs Spectacles<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td class="win">Paper</td></tr>
+    <tr><td>Battery</td><td>Never runs out<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td>Lasts all day<br><span class="stars" aria-label="4 out of 5 stars">★★★★<span class="off">★</span></span></td><td>Short sessions, needs charging<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td class="win">Paper</td></tr>
+    <tr><td>Setup time</td><td>Open it and go<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td>Find the app or PDF<br><span class="stars" aria-label="3 out of 5 stars">★★★<span class="off">★★</span></span></td><td>Put on glasses, open the Lens<br><span class="stars" aria-label="3 out of 5 stars">★★★<span class="off">★★</span></span></td><td class="win">Paper</td></tr>
+    <tr><td>Zoom in on details</td><td>Fixed print size<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td>Pinch to zoom anywhere<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td>Lean in to the real model<br><span class="stars" aria-label="4 out of 5 stars">★★★★<span class="off">★</span></span></td><td class="win">Phone</td></tr>
+    <tr><td>Getting unstuck</td><td>Only what's printed<br><span class="stars" aria-label="1 out of 5 stars">★<span class="off">★★★★</span></span></td><td>Search videos and forums<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td>Step card only, for now<br><span class="stars" aria-label="2 out of 5 stars">★★<span class="off">★★★</span></span></td><td class="win">Phone</td></tr>
+    <tr><td>Builds available</td><td>Only the set in the box<br><span class="stars" aria-label="3 out of 5 stars">★★★<span class="off">★★</span></span></td><td>Any set with a PDF online<br><span class="stars" aria-label="5 out of 5 stars">★★★★★<span class="off"></span></span></td><td>Rocket demo (more coming)<br><span class="stars" aria-label="1 out of 5 stars">★<span class="off">★★★★</span></span></td><td class="win">Phone</td></tr>
+    <tr class="total"><td><b>Total</b></td><td><b>38 / 70</b></td><td><b>44 / 70</b></td><td><b>54 / 70</b></td><td class="win"><b>GlueVR™ 8 · Paper 3 · Phone 3</b></td></tr>
   </table>
-</div></section>
-
-<section id="why"><div class="wrap">
-  <h2>Why it belongs on glasses</h2>
-  <p class="sub">Brick building is a two-handed job. A booklet or a phone pulls your eyes off the model and your hands off the bricks every step. On Spectacles, the instruction sits on the model itself: the ghost brick shows the exact spot at real size, the step card stays beside the baseplate, and a single pinch moves you on. Nothing to hold, flip, or unlock.</p>
+  <p class="sub" style="margin-top:14px">Paper still wins on cost, battery and setup, and a phone wins on zoom, help and how many builds exist. GlueVR™ wins where it matters most while you build: eyes on the model, hands on the bricks.</p>
 </div></section>
 
 <section id="buddy"><div class="wrap">
