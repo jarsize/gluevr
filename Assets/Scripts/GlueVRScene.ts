@@ -65,12 +65,13 @@ export class GlueVRScene extends BaseScriptComponent {
     this.getSceneObject().getTransform().setWorldRotation(quat.quatIdentity());
     this.root = this.obj("GlueVR", this.getSceneObject(), new vec3(0, 0, 0));
 
-    // Picker: three big tiles at eye level
+    // Picker: four big tiles at eye level (Rocket and House are complete builds)
     this.picker = this.obj("Picker", this.root, new vec3(0, -6, -60));
     this.label(this.picker, "GlueVR · pick a build", new vec3(0, 6.5, 0), 0.6);
-    this.button(this.picker, "Rocket", new vec3(-11, 0, 0), new vec3(10, 7, 1), [0.25, 0.45, 0.9], () => this.flow.chooseRocket());
-    this.button(this.picker, "Car", new vec3(0, 0, 0), new vec3(10, 7, 1), [0.3, 0.3, 0.38], () => this.flow.chooseComingSoon("Car"));
-    this.button(this.picker, "Bridge", new vec3(11, 0, 0), new vec3(10, 7, 1), [0.3, 0.3, 0.38], () => this.flow.chooseComingSoon("Bridge"));
+    this.button(this.picker, "Rocket", new vec3(-16.5, 0, 0), new vec3(10, 7, 1), [0.25, 0.45, 0.9], () => this.flow.chooseRocket());
+    this.button(this.picker, "House", new vec3(-5.5, 0, 0), new vec3(10, 7, 1), [0.78, 0.24, 0.2], () => this.flow.chooseHouse());
+    this.button(this.picker, "Car", new vec3(5.5, 0, 0), new vec3(10, 7, 1), [0.3, 0.3, 0.38], () => this.flow.chooseComingSoon("Car"));
+    this.button(this.picker, "Bridge", new vec3(16.5, 0, 0), new vec3(10, 7, 1), [0.3, 0.3, 0.38], () => this.flow.chooseComingSoon("Bridge"));
 
     // Coming soon card
     this.comingSoon = this.obj("ComingSoon", this.root, new vec3(0, -6, -60));

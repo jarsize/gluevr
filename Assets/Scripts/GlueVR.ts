@@ -9,6 +9,7 @@ import { BuildFlow, Piece } from "./BuildFlow";
 export class GlueVR extends BaseScriptComponent {
   @input pickerRoot: SceneObject;
   @input rocketTile: SceneObject;
+  @input @allowUndefined houseTile: SceneObject; // optional: House build tile
   @input carTile: SceneObject;
   @input bridgeTile: SceneObject;
 
@@ -43,6 +44,7 @@ export class GlueVR extends BaseScriptComponent {
 
   private start() {
     this.onPinch(this.rocketTile, () => this.flow.chooseRocket());
+    if (this.houseTile) this.onPinch(this.houseTile, () => this.flow.chooseHouse());
     this.onPinch(this.carTile, () => this.flow.chooseComingSoon("Car"));
     this.onPinch(this.bridgeTile, () => this.flow.chooseComingSoon("Bridge"));
     this.onPinch(this.backButton, () => this.flow.back());

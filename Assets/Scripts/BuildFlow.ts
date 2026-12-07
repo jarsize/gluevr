@@ -57,11 +57,72 @@ export const ROCKET: Step[] = [
   },
 ];
 
+const TAN: [number, number, number] = [0.91, 0.83, 0.66];
+const BROWN: [number, number, number] = [0.42, 0.29, 0.18];
+const ROOF: [number, number, number] = [0.78, 0.24, 0.2];
+const CHIMNEY: [number, number, number] = [0.61, 0.29, 0.23];
+const STONE: [number, number, number] = [0.79, 0.76, 0.71];
+const LEAF: [number, number, number] = [0.18, 0.55, 0.28];
+const PINK: [number, number, number] = [0.95, 0.36, 0.54];
+const YELLOW: [number, number, number] = [1.0, 0.82, 0.25];
+
+// House pieces are laid out on a 16 x 16 stud grid (gx, gy) centered on the baseplate.
+// Heights use brick units: 1 brick = 1.2 stud-heights (0.96 cm), 1 plate = 0.4 (0.32 cm).
+const U = 0.8;
+function hb(color: [number, number, number], gx: number, gy: number, gz: number, w: number, d: number, h: number): Piece {
+  return { shape: "box", color, size: [w * U, h * U, d * U], pos: [(gx + w / 2 - 8) * U, (gz + h / 2) * U, (gy + d / 2 - 8) * U] };
+}
+const B = 1.2, P = 0.4;
+
+export const HOUSE: Step[] = [
+  {
+    text: "Lay the garden: path tiles, gray step, flower bed, and tree",
+    pieces: [
+      hb(GRAY, 5, 11, 0, 2, 1, P), hb(STONE, 5, 12, 0, 2, 3, 0.32), hb(BROWN, 8, 11, 0, 3, 1, P),
+      hb(PINK, 8.25, 11.25, P, 0.5, 0.5, 0.35), hb(YELLOW, 9.25, 11.25, P, 0.5, 0.5, 0.35), hb(PINK, 10.25, 11.25, P, 0.5, 0.5, 0.35),
+      hb(BROWN, 14, 7, 0, 1, 1, B * 3), hb(LEAF, 13, 6, B * 3, 3, 3, B), hb(LEAF, 13.5, 6.5, B * 4, 2, 2, B),
+    ],
+  },
+  {
+    text: "Build the first tan wall row, leaving a gap for the door",
+    pieces: [
+      hb(TAN, 4, 10, 0, 1, 1, B), hb(TAN, 7, 10, 0, 5, 1, B), hb(TAN, 11, 5, 0, 1, 5, B),
+      hb(TAN, 4, 5, 0, 7, 1, B), hb(TAN, 4, 6, 0, 1, 4, B),
+    ],
+  },
+  {
+    text: "Set the brown door and two blue windows, then stack wall rows 2 to 4",
+    pieces: [
+      hb(BROWN, 5, 10.4, 0, 2, 0.1, B * 3), hb(BLUE, 8, 10.4, B, 2, 0.1, B * 3), hb(BLUE, 11.4, 7, B, 0.1, 2, B * 3),
+      hb(TAN, 4, 10, B, 1, 1, B * 3), hb(TAN, 5, 10, B * 3, 2, 1, B), hb(TAN, 7, 10, B, 1, 1, B * 3), hb(TAN, 10, 10, B, 2, 1, B * 3),
+      hb(TAN, 11, 5, B, 1, 2, B * 3), hb(TAN, 11, 9, B, 1, 1, B * 3), hb(TAN, 4, 5, B, 7, 1, B * 3), hb(TAN, 4, 6, B, 1, 4, B * 3),
+    ],
+  },
+  {
+    text: "Close the top tan wall row, then add the red roof plate",
+    pieces: [
+      hb(TAN, 4, 10, B * 4, 8, 1, B), hb(TAN, 4, 5, B * 4, 8, 1, B), hb(TAN, 4, 6, B * 4, 1, 4, B), hb(TAN, 11, 6, B * 4, 1, 4, B),
+      hb(ROOF, 3, 4, B * 5, 10, 8, P),
+    ],
+  },
+  {
+    text: "Stack two red roof tiers and add the chimney",
+    pieces: [hb(ROOF, 4, 5, B * 5 + P, 8, 6, B), hb(ROOF, 5, 6, B * 6 + P, 6, 4, B), hb(CHIMNEY, 10, 6, B * 6 + P, 1, 1, B * 2.4)],
+  },
+  {
+    text: "Finish with the red 2x4 roof ridge brick on top",
+    pieces: [hb(ROOF, 6, 7, B * 7 + P, 4, 2, B)],
+  },
+];
+
+export const BUILDS: Record<string, Step[]> = { Rocket: ROCKET, House: HOUSE };
+
 export class BuildFlow {
   screen: Screen = "picker";
   step = 0; // index of the current (not yet placed) step
   comingSoonName = "";
-  readonly steps: Step[];
+  buildName = "Rocket";
+  steps: Step[];
 
   constructor(steps: Step[] = ROCKET) {
     this.steps = steps;
@@ -71,10 +132,21 @@ export class BuildFlow {
     return this.steps.length;
   }
 
-  chooseRocket(): void {
-    if (this.screen !== "picker") return;
+  /** Start one of the complete builds ("Rocket" or "House"). */
+  chooseBuild(name: string): void {
+    if (this.screen !== "picker" || !BUILDS[name]) return;
+    this.buildName = name;
+    this.steps = BUILDS[name];
     this.screen = "building";
     this.step = 0;
+  }
+
+  chooseRocket(): void {
+    this.chooseBuild("Rocket");
+  }
+
+  chooseHouse(): void {
+    this.chooseBuild("House");
   }
 
   chooseComingSoon(name: string): void {
@@ -129,7 +201,7 @@ export class BuildFlow {
   }
 
   summaryText(): string {
-    return `Rocket complete!\n${this.total} of ${this.total} steps`;
+    return `${this.buildName} complete!\n${this.total} of ${this.total} steps`;
   }
 
   comingSoonText(): string {
