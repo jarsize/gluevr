@@ -65,3 +65,25 @@ test("DC5: final Placed shows summary; Restart returns to picker and clears mode
   assert.equal(f.screen, "picker");
   assert.equal(f.solidPieces().length, 0);
 });
+
+test("House: six steps end to end, summary names the house", () => {
+  const f = new BuildFlow();
+  f.chooseHouse();
+  assert.equal(f.screen, "building");
+  assert.match(f.stepCardText(), /^Step 1 of 6/);
+  for (let i = 0; i < 6; i++) assert.ok(f.placed().length > 0);
+  assert.equal(f.screen, "summary");
+  assert.match(f.summaryText(), /House complete!\n6 of 6 steps/);
+  f.restart();
+  f.chooseRocket();
+  assert.match(f.stepCardText(), /red/);
+});
+
+test("House pieces stay on the 16 cm baseplate", () => {
+  const f = new BuildFlow();
+  f.chooseHouse();
+  for (const s of f.steps) for (const p of s.pieces) {
+    assert.ok(Math.abs(p.pos[0]) + p.size[0] / 2 <= 8.01);
+    assert.ok(Math.abs(p.pos[2]) + p.size[2] / 2 <= 8.01);
+  }
+});
