@@ -2,7 +2,7 @@
 // Every button is any SceneObject with a SIK Interactable (UI Kit buttons and SIK PinchButtons both have one),
 // so pinches work on Spectacles and with the mouse in Interactive Preview.
 
-import { Interactable } from "SpectaclesInteractionKit.lspkg/Components/Interaction/Interactable/Interactable";
+import { Interactable } from "InteractionKit.lspkg/Components/Interaction/Interactable/Interactable";
 import { BuildFlow, Piece } from "./BuildFlow";
 
 @component
