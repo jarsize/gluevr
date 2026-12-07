@@ -9,6 +9,8 @@
 <link rel="canonical" href="https://gluevr.com/">
 <meta property="og:title" content="GlueVR™ | Hands-Free Brick Building Guide for Spectacles">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://i.ytimg.com/vi/tDtPgjXdM7U/hqdefault.jpg">
+<meta property="og:image:alt" content="GlueVR™ ghost brick and step card beside a baseplate">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="GlueVR™">
 <meta name="twitter:description" content="Hands-free brick building for Spectacles. Ghost brick target, step card beside the baseplate, pinch Placed to advance.">
@@ -68,6 +70,7 @@
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "GlueVR™", "applicationCategory": "EducationalApplication", "operatingSystem": "Spectacles, Lens Studio preview", "url": "https://gluevr.com/", "description": "GlueVR™ is a hands-free brick building guide for Spectacles. It shows the next colored block as a ghost brick at real size, keeps the step card beside the baseplate, and advances when you pinch Placed.", "creator": {"@type": "Organization", "name": "Win Twin", "founder": {"@type": "Person", "name": "John Goliash"}}, "featureList": ["Ghost brick at real size", "Step card beside the baseplate", "Pinch Placed to advance", "Six-step rocket demo build"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is GlueVR™?", "acceptedAnswer": {"@type": "Answer", "text": "GlueVR™ is a hands-free brick building guide for Spectacles. It shows the next colored block as a ghost brick at real size, keeps the step card beside the baseplate, and advances when you pinch Placed."}}, {"@type": "Question", "name": "Why is it called GlueVR™?", "acceptedAnswer": {"@type": "Answer", "text": "It's virtual glue for real bricks. GlueVR™ sticks the instructions to the model itself, showing exactly where the next piece goes before you press it on."}}, {"@type": "Question", "name": "How does GlueVR™ work?", "acceptedAnswer": {"@type": "Answer", "text": "Follow the step card beside the baseplate, place the colored block where the ghost brick hovers, then pinch Placed to move to the next step."}}, {"@type": "Question", "name": "What build does the demo show?", "acceptedAnswer": {"@type": "Answer", "text": "The demo shows a six-step rocket build in Lens Studio Interactive Preview. Car and Bridge are shown as coming soon."}}, {"@type": "Question", "name": "Does GlueVR™ recognize real pieces?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. The prototype uses pinch Placed to stand in for recognition. A future version could detect the baseplate and placed pieces automatically."}}, {"@type": "Question", "name": "Is GlueVR™ available to download?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. GlueVR™ is a Learn AR with SPECS Round 2 prototype. Email go@gluevr.com for updates."}}, {"@type": "Question", "name": "Who made GlueVR™?", "acceptedAnswer": {"@type": "Answer", "text": "GlueVR™ is a Win Twin project by John Goliash, created for Learn AR with SPECS Round 2."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "GlueVR™ demo: six-step rocket in Lens Studio Interactive Preview", "description": "GlueVR™ Lens Studio Interactive Preview walkthrough: six-step rocket, ghost brick target, step card, pinch Placed to advance.", "uploadDate": "2026-12-07", "duration": "PT1M6S", "thumbnailUrl": "https://i.ytimg.com/vi/tDtPgjXdM7U/hqdefault.jpg", "embedUrl": "https://www.youtube-nocookie.com/embed/tDtPgjXdM7U", "contentUrl": "https://youtu.be/tDtPgjXdM7U"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -84,7 +87,7 @@
       <a class="btn primary" href="#video">Watch the demo</a>
       <a class="btn ghost" href="#how">How it works</a>
     </div>
-    <div class="scene" role="img" aria-label="Illustration: a small brick rocket on a baseplate with a glowing ghost brick above it and a step card reading Step 3 of 6.">
+    <div class="scene" role="img" aria-label="GlueVR™ step card beside a baseplate showing the next colored block, with a translucent ghost brick hovering where the next piece belongs: a small brick rocket on a baseplate with a glowing ghost brick above it and a step card reading Step 3 of 6.">
       <div class="plate"></div>
       <div class="b b1"></div>
       <div class="b b2"></div>
@@ -129,13 +132,18 @@
 </div></section>
 
 <section><div class="wrap">
-  <h2>Paper vs. phone vs. GlueVR</h2>
+  <h2>Paper vs. phone vs. GlueVR™</h2>
   <table class="cmp">
-    <tr><th></th><th>Paper booklet</th><th>Phone</th><th>GlueVR</th></tr>
+    <tr><th></th><th>Paper booklet</th><th>Phone</th><th>GlueVR™</th></tr>
     <tr><td>Where you look</td><td>Away from the model</td><td>Away from the model</td><td>At the model</td></tr>
     <tr><td>Hands</td><td>Flip pages</td><td>Unlock and scroll</td><td>Stay on the bricks</td></tr>
     <tr><td>Where the piece goes</td><td>Find it in a drawing</td><td>Find it in a drawing</td><td>Shown in place, at real size</td></tr>
   </table>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2>Why it belongs on glasses</h2>
+  <p class="sub">Brick building is a two-handed job. A booklet or a phone pulls your eyes off the model and your hands off the bricks every step. On Spectacles, the instruction sits on the model itself: the ghost brick shows the exact spot at real size, the step card stays beside the baseplate, and a single pinch moves you on. Nothing to hold, flip, or unlock.</p>
 </div></section>
 
 <section id="competition"><div class="wrap">
@@ -150,6 +158,11 @@
   <a class="btn primary" href="https://youtu.be/tDtPgjXdM7U" id="video-link">Watch the demo on YouTube</a>
   <a class="btn ghost" href="https://github.com/jarsize/gluevr" id="repo-link">Source code on GitHub</a>
   <a class="btn ghost" href="https://devpost.com/software/gluevr-brick-build-buddy" id="devpost-link">Devpost entry</a>
+</div></section>
+
+<section id="maker"><div class="wrap">
+  <h2>A note from the maker</h2>
+  <p class="sub">"I wanted building instructions that feel like glue: they hold the step in place so you can just press the brick on. GlueVR™ is the first version of that idea, built for Learn AR with SPECS Round 2." John Goliash, Win Twin</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
