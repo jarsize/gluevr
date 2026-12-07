@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlueVR · Hands-free brick building guide for Spectacles</title>
+<meta name="claude:search" content="One-page project website for GlueVR, a hands-free brick building guide Lens for AR glasses. Visitors read how ghost bricks and a step card guide a six-step rocket build, see the competition it was entered in, and find contact details. Dark landing page with a glowing illustrated build scene.">
+<meta name="description" content="GlueVR puts the next brick-building step right on your model: a ghost brick where the piece goes, a step card beside the baseplate, and one big pinch to move on.">
+<link rel="canonical" href="https://gluevr.com/">
+<meta property="og:title" content="GlueVR">
+<meta property="og:description" content="Hands-free brick building guide for Spectacles. Eyes on the model, hands on the bricks.">
+<meta property="og:url" content="https://gluevr.com/">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>">
+<style>
+  :root{--bg:#0b0d12;--panel:#141823;--line:#252b3a;--ink:#eef1f7;--dim:#9aa3b5;--red:#ff4d4d;--blue:#4d9bff;--orange:#ff9d2e;--gray:#b5b8c4;--glow:#7cf3c8}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--glow)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  header{padding:22px 0;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:800;font-size:22px;letter-spacing:-.5px}
+  .logo span{color:var(--glow)}
+  nav a{color:var(--dim);text-decoration:none;margin-left:20px;font-size:15px}
+  nav a:hover{color:var(--ink)}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 72px}
+  h1{font-size:clamp(36px,5.5vw,60px);line-height:1.05;letter-spacing:-1.5px}
+  h1 em{font-style:normal;color:var(--glow)}
+  .lede{color:var(--dim);font-size:19px;margin:20px 0 28px;max-width:520px}
+  .btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;margin:0 10px 10px 0}
+  .btn.primary{background:var(--glow);color:#06281c}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink)}
+  .tag{display:inline-block;font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin-bottom:18px}
+  /* scene mock */
+  .scene{background:radial-gradient(circle at 50% 30%,#1a2030,#0b0d12 70%);border:1px solid var(--line);border-radius:20px;aspect-ratio:1/1;position:relative;overflow:hidden}
+  .card{position:absolute;right:7%;top:18%;width:44%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;font-size:13px;line-height:1.4;backdrop-filter:blur(4px)}
+  .card b{display:block;font-size:12px;color:var(--dim);font-weight:600}
+  .dots{letter-spacing:3px;margin-top:6px;color:var(--glow)}
+  .placed{margin-top:10px;text-align:center;background:var(--glow);color:#06281c;border-radius:10px;padding:7px;font-weight:800}
+  .plate{position:absolute;left:8%;bottom:14%;width:46%;height:9%;background:#1f5135;border-radius:6px;transform:skewX(-14deg)}
+  .b{position:absolute;border-radius:3px}
+  .b1{left:20%;bottom:23%;width:22%;height:7%;background:var(--red)}
+  .b2{left:25%;bottom:30%;width:12%;height:7%;background:var(--blue)}
+  .ghost{left:25%;bottom:39%;width:12%;height:7%;background:rgba(77,155,255,.28);border:2px solid var(--blue);box-shadow:0 0 18px var(--blue);animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:32px;letter-spacing:-.6px;margin-bottom:14px}
+  .sub{color:var(--dim);max-width:640px;margin-bottom:32px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .tile h3{font-size:18px;margin-bottom:6px}
+  .tile p{color:var(--dim);font-size:15px}
+  .num{font-weight:800;color:var(--glow);font-size:14px;margin-bottom:8px}
+  ol.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  ol.steps li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center;font-size:15px}
+  .sw{width:22px;height:22px;border-radius:5px;flex:none}
+  .cmp{width:100%;border-collapse:collapse;font-size:15px}
+  .cmp th,.cmp td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+  .cmp th{color:var(--dim);font-weight:600}
+  .cmp td:last-child{color:var(--glow)}
+  .note{background:var(--panel);border-left:3px solid var(--orange);padding:16px 18px;border-radius:8px;color:var(--dim);font-size:15px;margin-top:24px}
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--dim);font-size:14px}
+  @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:24px}.grid3,ol.steps{grid-template-columns:1fr}nav a{margin-left:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Glue<span>VR</span></div>
+    <nav><a href="#how">How it works</a><a href="#build">The build</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="tag">Entry · Learn AR with SPECS, Round 2 on Devpost</span>
+      <h1>The next brick, <em>right where it goes.</em></h1>
+      <p class="lede">GlueVR is a hands-free building guide. A glowing ghost brick floats where the next piece belongs, a step card waits beside the baseplate, and one big pinch moves you on. Hands stay on the bricks, eyes stay on the model.</p>
+      <a class="btn primary" href="#video">Watch the demo</a>
+      <a class="btn ghost" href="#how">How it works</a>
+    </div>
+    <div class="scene" role="img" aria-label="Illustration: a small brick rocket on a baseplate with a glowing ghost brick above it and a step card reading Step 3 of 6.">
+      <div class="plate"></div>
+      <div class="b b1"></div>
+      <div class="b b2"></div>
+      <div class="b ghost"></div>
+      <div class="card"><b>Step 3 of 6</b>Stack a second blue 2x2 body brick<div class="dots">●●○○○○</div><div class="placed">Placed</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <h2>Why it belongs on glasses</h2>
+  <p class="sub">Paper instructions make you look away and find your place again. A phone has to be unlocked, scrolled and propped up. GlueVR puts the instruction inside the build itself, at real size.</p>
+  <div class="grid3">
+    <div class="tile"><div class="num">01 · SHARES YOUR VIEW</div><h3>Sees what you're building</h3><p>The full version would recognize the baseplate and the model in front of you. In this preview, a Placed button stands in for that.</p></div>
+    <div class="tile"><div class="num">02 · DRAWS IN THE WORLD</div><h3>Ghost bricks at real size</h3><p>A translucent piece hovers exactly where the next brick goes, in the right color and size, measured in centimeters.</p></div>
+    <div class="tile"><div class="num">03 · LEAVES HANDS FREE</div><h3>One big pinch</h3><p>No small buttons, no voice. Every action is a pinch on a large target you can hit with bricks in your hands.</p></div>
+  </div>
+</div></section>
+
+<section id="build"><div class="wrap">
+  <h2>The demo build: a six-step rocket</h2>
+  <p class="sub">Pick Rocket, follow the ghost bricks, pinch Placed after each piece, and land on a summary with Restart. Car and Bridge are coming soon.</p>
+  <ol class="steps">
+    <li><span class="sw" style="background:var(--red)"></span>1 · Red 2x4 base brick in the center</li>
+    <li><span class="sw" style="background:var(--blue)"></span>2 · Blue 2x2 body brick on the base</li>
+    <li><span class="sw" style="background:var(--blue)"></span>3 · Second blue 2x2 stacked on top</li>
+    <li><span class="sw" style="background:#fff"></span>4 · White 1x2 window brick on the front</li>
+    <li><span class="sw" style="background:var(--orange)"></span>5 · Orange cone nose on top</li>
+    <li><span class="sw" style="background:var(--gray)"></span>6 · Two gray fins, one on each side</li>
+  </ol>
+  <div class="note">Honest preview: GlueVR doesn't recognize real pieces yet. Pinching Placed stands in for recognition. It has no voice control, saved builds, or network calls, and it doesn't record or track people.</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Paper vs. phone vs. GlueVR</h2>
+  <table class="cmp">
+    <tr><th></th><th>Paper booklet</th><th>Phone</th><th>GlueVR</th></tr>
+    <tr><td>Where you look</td><td>Away from the model</td><td>Away from the model</td><td>At the model</td></tr>
+    <tr><td>Hands</td><td>Flip pages</td><td>Unlock and scroll</td><td>Stay on the bricks</td></tr>
+    <tr><td>Where the piece goes</td><td>Find it in a drawing</td><td>Find it in a drawing</td><td>Shown in place, at real size</td></tr>
+  </table>
+</div></section>
+
+<section id="competition"><div class="wrap">
+  <h2>Built for Learn AR with SPECS</h2>
+  <p class="sub">GlueVR is John Goliash's solo entry in <a href="#" id="competition-link">Learn AR with SPECS, Round 2</a>, an online hackathon on Devpost for building Lenses for Snap's SPECS AR glasses. Submissions closed December 7, 2026. It was planned with the Devpost Learn SPECS skill pack and built in Lens Studio with the Spectacles Interaction Kit, then tested in Lens Studio's preview.</p>
+</div></section>
+
+<section id="video"><div class="wrap">
+  <h2>See it in action</h2>
+  <p class="sub">Demo video and source code are linked here once published.</p>
+  <!-- VIDEO: replace with <iframe> embed of the public YouTube video -->
+  <a class="btn ghost" href="#" id="video-link">Demo video (coming soon)</a>
+  <a class="btn ghost" href="#" id="repo-link">Source code (coming soon)</a>
+  <a class="btn ghost" href="#" id="devpost-link">Devpost entry (coming soon)</a>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p class="sub">Want to try GlueVR, build guides for your own models, or talk about it? Email <a href="mailto:go@gluevr.com">go@gluevr.com</a>.</p>
+  <a class="btn primary" href="mailto:go@gluevr.com?subject=GlueVR">go@gluevr.com</a>
+</div></section>
+
+<footer><div class="wrap">
+  © 2026 GlueVR · A Win Twin project by John Goliash · Entry in Learn AR with SPECS, Round 2 (Devpost) · Built for Snap Spectacles with Lens Studio and the Spectacles Interaction Kit. GlueVR is not affiliated with any brick toy brand.
+</div></footer>
+</body>
+</html>
