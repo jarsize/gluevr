@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/f1b8da48-3bd2-4d44-ac11-3b99a895a260>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> e7bf6009-35dd-4b3d-b360-b4ed26df6966
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> e7bf6009-35dd-4b3d-b360-b4ed26df6966
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 455cf819-f45e-473a-b855-87691c623bb7
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/455cf819-f45e-473a-b855-87691c623bb7>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: fa845e99-0dfa-420a-b440-55afec6bd6a0
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    ghostAlpha: false
+    material: false
+    modelScale: false
+    textSize: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - material: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      textSize: !<float> 48.000000
+      modelScale: !<float> 1.000000
+      ghostAlpha: 0.450000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.Material material
+    - // @input float textSize = 48
+    - // @input float modelScale = 1
+    - // @input float ghostAlpha = 0.45
