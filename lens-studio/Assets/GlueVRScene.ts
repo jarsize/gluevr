@@ -86,18 +86,18 @@ export class GlueVRScene extends BaseScriptComponent {
     this.modelRoot.getTransform().setLocalScale(vec3.one().uniformScale(this.modelScale));
 
     // Step card + Placed button, to the right of the baseplate
-    this.stepCard = this.obj("StepCard", this.root, new vec3(8, -4, -55));
+    this.stepCard = this.obj("StepCard", this.root, new vec3(9, -1, -58));
     this.panel(this.stepCard, new vec3(0, 0, -0.6), new vec3(15, 8, 0.5), [0.15, 0.15, 0.2]);
     this.stepText = this.label(this.stepCard, "", new vec3(0, 0, 0.2), 0.5);
-    this.button(this.stepCard, "Placed", new vec3(0, -8, 0), new vec3(11, 4.5, 1), [0.2, 0.75, 0.5], () => {
+    this.button(this.stepCard, "Placed", new vec3(0, -7, 0), new vec3(11, 4.5, 1), [0.2, 0.75, 0.5], () => {
       this.flow.placed().forEach((p) => this.solids.push(this.brick(p, false)));
     });
 
     // Summary card, same anchor
-    this.summary = this.obj("Summary", this.root, new vec3(8, -4, -55));
+    this.summary = this.obj("Summary", this.root, new vec3(9, -1, -58));
     this.panel(this.summary, new vec3(0, 0, -0.6), new vec3(15, 8, 0.5), [0.15, 0.15, 0.2]);
     this.summaryText = this.label(this.summary, "", new vec3(0, 0, 0.2), 0.5);
-    this.button(this.summary, "Restart", new vec3(0, -8, 0), new vec3(11, 4.5, 1), [0.25, 0.45, 0.9], () => {
+    this.button(this.summary, "Restart", new vec3(0, -7, 0), new vec3(11, 4.5, 1), [0.25, 0.45, 0.9], () => {
       this.flow.restart();
       this.clear(this.solids);
     });
@@ -107,10 +107,11 @@ export class GlueVRScene extends BaseScriptComponent {
 
   private render() {
     const s = this.flow.screen;
-    this.picker.enabled = s === "picker";
-    this.comingSoon.enabled = s === "comingSoon";
-    this.stepCard.enabled = s === "building";
-    this.summary.enabled = s === "summary";
+    // Hide by moving off-screen instead of disabling, so SIK interactables stay registered.
+    this.show(this.picker, s === "picker");
+    this.show(this.comingSoon, s === "comingSoon");
+    this.show(this.stepCard, s === "building");
+    this.show(this.summary, s === "summary");
     if (s === "comingSoon") this.comingSoonText.text = this.flow.comingSoonText();
     if (s === "building") this.stepText.text = this.flow.stepCardText();
     if (s === "summary") this.summaryText.text = this.flow.summaryText();
@@ -120,6 +121,13 @@ export class GlueVRScene extends BaseScriptComponent {
   }
 
   // ---------- helpers ----------
+  private homes = new Map<SceneObject, vec3>();
+  private show(o: SceneObject, on: boolean) {
+    const t = o.getTransform();
+    if (!this.homes.has(o)) this.homes.set(o, t.getLocalPosition());
+    const h = this.homes.get(o);
+    t.setLocalPosition(on ? h : new vec3(h.x, h.y - 1000, h.z));
+  }
   private obj(name: string, parent: SceneObject, pos: vec3): SceneObject {
     const o = global.scene.createSceneObject(name);
     o.setParent(parent);
@@ -183,8 +191,14 @@ export class GlueVRScene extends BaseScriptComponent {
     it.onHoverEnter.add(() => (r.mainMaterial.mainPass.baseColor = hi));
     it.onHoverExit.add(() => (r.mainMaterial.mainPass.baseColor = base));
     it.onTriggerEnd.add(() => {
-      onPinch();
-      this.render();
+      // Let SIK finish the pinch before the button is hidden, or later pinches can stop registering.
+      r.mainMaterial.mainPass.baseColor = base;
+      const ev = this.createEvent("DelayedCallbackEvent");
+      ev.bind(() => {
+        onPinch();
+        this.render();
+      });
+      ev.reset(0.15);
     });
   }
 
