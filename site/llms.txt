@@ -1,6 +1,6 @@
 # GlueVR™
 
-GlueVR™ is a hands-free brick building guide for Spectacles, created by John Goliash as a Win Twin project for Learn AR with SPECS Round 2.
+GlueVR™ is a hands-free brick building guide for Spectacles, created by John G. as a Win Twin project for Learn AR with SPECS Round 2.
 
 GlueVR™ shows the next colored block as a ghost brick at real size, keeps the step card beside the baseplate, and advances when the builder pinches Placed. The demo builds are a six-step rocket and a six-step house in Lens Studio Interactive Preview. The prototype does not yet recognize real pieces; pinch Placed stands in for recognition.
 
